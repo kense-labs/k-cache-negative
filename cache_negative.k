@@ -1,7 +1,7 @@
 namespace cache_negative;
 
 import std;
-import .internal.core;
+import .internal.cache_negative_core;
 
 struct NegCache {
     cap:    i64    = 4,
@@ -27,7 +27,7 @@ fn remember_miss(c: NegCache&, key: i64, now: i64, ttl: i64) -> NegStatus {
     if key <= 0 || now < 0 || ttl <= 0 || c.cap <= 0 || c.cap > 8 {
         return NegStatus { ok: false, rc: 1, exp_ts: 0, len: c.len };
     }
-    let exp_ts = core::calc_expiry(now, ttl);
+    let exp_ts = cache_negative_core::calc_expiry(now, ttl);
     for i in 0..c.len {
         if c.keys[i] == key {
             c.exp[i] = exp_ts;

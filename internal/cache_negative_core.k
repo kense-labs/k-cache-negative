@@ -1,4 +1,4 @@
-namespace core;
+namespace cache_negative_core;
 
 import std;
 
