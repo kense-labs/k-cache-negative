@@ -1,6 +1,6 @@
 package {
     name = "cache_negative"
-    version = "0.1.1"
+    version = "0.1.2"
     license = "MIT"
     edition = "2026"
     description = "K0690 K 空结果缓存 (数据与存储 / 缓存策略)"
