@@ -1,6 +1,6 @@
 # k-cache-negative
 
-K0690 · 空结果缓存 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
+K0690 · 空结果缓存 · **v0.1.1** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
 
 空结果(Negative)缓存防穿透引擎，在短 TTL 内记住不存在的键并拦截重复回源，过期自动失效，容量有界。
 
@@ -11,7 +11,7 @@ K0690 · 空结果缓存 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) · [生�
 在消费项目运行以下命令安装并锁定兼容版本，随后在源码中 `import cache_negative;`：
 
 ```sh
-k add kense-labs/k-cache-negative --version "^0.1.0"
+k add kense-labs/k-cache-negative --version "^0.1.1"
 k lock
 k audit
 ```
