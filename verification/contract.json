@@ -1,0 +1,8 @@
+{
+  "scope": "空结果(Negative)缓存防穿透引擎，在短 TTL 内记住不存在的键并拦截重复回源，过期自动失效，容量有界。",
+  "domain": "TTL 0..3、查询时刻 0..4 与键存在状态共 36 组空结果缓存测试。",
+  "mutant": [
+    "        if c.keys[i] == key && now < c.exp[i] {",
+    "        if c.keys[i] == key && now <= c.exp[i] {"
+  ]
+}
