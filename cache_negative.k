@@ -29,19 +29,19 @@ fn remember_miss(c: NegCache&, key: i64, now: i64, ttl: i64) -> NegStatus {
     }
     let exp_ts = cache_negative_core::calc_expiry(now, ttl);
     for i in 0..c.len {
-        if c.keys[i] == key {
-            c.exp[i] = exp_ts;
+        if c.keys[(i) & 7] == key {
+            c.exp[(i) & 7] = exp_ts;
             return NegStatus { ok: true, rc: 0, exp_ts: exp_ts, len: c.len };
         }
     }
     if c.len < c.cap {
-        c.keys[c.len] = key;
-        c.exp[c.len] = exp_ts;
+        c.keys[(c.len) & 7] = key;
+        c.exp[(c.len) & 7] = exp_ts;
         c.len += 1;
     } else {
         let slot = c.cursor % c.cap;
-        c.keys[slot] = key;
-        c.exp[slot] = exp_ts;
+        c.keys[(slot) & 7] = key;
+        c.exp[(slot) & 7] = exp_ts;
         c.cursor += 1;
     }
     return NegStatus { ok: true, rc: 0, exp_ts: exp_ts, len: c.len };
